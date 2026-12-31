@@ -163,7 +163,7 @@ body {
    quando não cabe mais nenhuma coluna na tela. */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 1.5rem;
   margin-top: 1.5rem;
 }
@@ -358,3 +358,73 @@ body {
   font-size: 0.85rem;
   border-top: 1px solid var(--borda);
 }
+
+
+/* ===== PERSONALIZAÇÃO: HERO COM FOTO ===== */
+html { scroll-behavior: smooth; }
+.section { scroll-margin-top: 70px; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+  text-align: left;
+  padding: 4rem 1.5rem 4.5rem;
+  background: radial-gradient(circle at 78% 45%, rgba(228,0,43,0.18), transparent 55%);
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn { border: 2px solid var(--vermelho); }
+.btn-outline { background: transparent; }
+
+.hero-photo { position: relative; max-width: 380px; width: 100%; justify-self: end; }
+.hero-photo::before {
+  content: "";
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border: 2px solid var(--vermelho);
+  border-radius: 14px;
+}
+.hero-photo img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+}
+
+/* ===== CELULAR ===== */
+@media (max-width: 760px) {
+  .nav { flex-direction: column; gap: 0.5rem; padding: 0.8rem 1rem; }
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 0.78rem; }
+  .hero { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; padding-top: 2.5rem; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero-actions { justify-content: center; }
+  .hero-photo { justify-self: center; max-width: 320px; }
+  .section { scroll-margin-top: 100px; }
+  .contact-links { flex-direction: column; }
+}
+.hero h1 { line-height: 1.15; }
+.hero { background: radial-gradient(closest-side at 72% 50%, rgba(228,0,43,0.18), transparent); }
+
+/* ===== V2 ===== */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.skill-box { background: var(--bg-secundario); border: 1px solid var(--borda); border-radius: 8px; padding: 1.25rem; }
+.skill-box h3 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.8rem; }
+.skill-box .tags { margin: 0; }
+.card { display: flex; flex-direction: column; }
+.card .card-link { margin-top: auto; }
+.timeline-content { background: var(--bg-secundario); border: 1px solid var(--borda); border-radius: 8px; padding: 1.25rem; }
+#contato { text-align: center; }
+#contato h2::after { left: 50%; transform: translateX(-50%); }
+#contato .contact-links { justify-content: center; flex-wrap: wrap; }
+
+.card h3 { overflow-wrap: anywhere; }
+.studies { margin-top: 2rem; }
+.studies h3 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.8rem; }
+.studies div { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.studies a { color: var(--texto-principal); text-decoration: none; font-size: 0.9rem; border: 1px solid var(--borda); border-radius: 4px; padding: 0.6rem 1rem; }
+.studies a:hover { border-color: var(--vermelho); }
+.skills { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }

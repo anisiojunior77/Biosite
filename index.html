@@ -13,13 +13,20 @@
   <!-- ===== CABEÇALHO / MENU ===== -->
   <header class="header">
     <nav class="nav">
-      <span class="logo">anisioo_dev</span> 
-      <ul class="nav-links">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#jornada">Jornada</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
+      <a href="./" class="logo">anisioo_dev</a>
+      <button id="ham-anisio" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-anisio">
+        <i></i><i></i><i></i>
+      </button>
+      <div class="menu-anisio" id="menu-anisio">
+        <a href="./" class="atual" aria-current="page">Portfólio</a>
+        <a href="https://homelab.tail0f9eb5.ts.net/ia">Anisio AI</a>
+        <a href="https://homelab.tail0f9eb5.ts.net/">Brain</a>
+        <span class="menu-label">Nesta página</span>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#jornada">Jornada</a>
+        <a href="#contato">Contato</a>
+      </div>
     </nav>
   </header>
 
@@ -164,6 +171,32 @@
   <footer class="footer">
     <p>&copy; 2026 Anisio. Feito com HTML e CSS.</p>
   </footer>
+
+  <!-- ===== SCRIPT DO MENU HAMBÚRGUER ===== -->
+  <script>
+    (() => {
+      const h = document.getElementById('ham-anisio');
+      const m = document.getElementById('menu-anisio');
+      const setMenu = v => {
+        m.classList.toggle('aberto', v);
+        h.setAttribute('aria-expanded', String(v));
+        h.setAttribute('aria-label', v ? 'Fechar menu' : 'Abrir menu');
+      };
+      h.addEventListener('click', e => {
+        e.stopPropagation();
+        setMenu(!m.classList.contains('aberto'));
+      });
+      m.addEventListener('click', e => {
+        if (e.target.closest('a')) setMenu(false);
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('#ham-anisio') && !e.target.closest('#menu-anisio')) setMenu(false);
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') setMenu(false);
+      });
+    })();
+  </script>
 
 </body>
 </html>

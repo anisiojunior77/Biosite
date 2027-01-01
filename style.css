@@ -38,16 +38,19 @@ body {
   top: 0;
   background-color: var(--bg-secundario);
   border-bottom: 2px solid var(--vermelho);
-  z-index: 10;
+  z-index: 1000;
 }
 
 .nav {
+  position: relative;
   max-width: 1000px;
   margin: 0 auto;
   padding: 1rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.6rem;
 }
 
 .logo {
@@ -56,26 +59,90 @@ body {
   letter-spacing: 0.5px;
   color: var(--texto-principal);
   text-transform: uppercase;
+  text-decoration: none;
 }
 
-.nav-links {
+#ham-anisio {
+  padding: 8px;
   display: flex;
-  gap: 1.5rem;
-  list-style: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
-.nav-links a {
+#ham-anisio i {
+  display: block;
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--texto-principal);
+  transition: background-color 0.2s;
+}
+
+#ham-anisio:hover i,
+#ham-anisio[aria-expanded="true"] i {
+  background-color: var(--vermelho-claro);
+}
+
+.menu-anisio {
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  position: absolute;
+  right: 1rem;
+  top: calc(100% + 2px);
+  width: 220px;
+  background-color: var(--bg-secundario);
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--vermelho);
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.menu-anisio.aberto {
+  display: flex;
+}
+
+.menu-label {
+  display: block;
+  padding: 0.6rem 1.2rem 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--texto-secundario);
+  background-color: var(--bg-principal);
+  border-bottom: 1px solid var(--borda);
+}
+
+.menu-anisio a {
+  display: block;
+  padding: 0.9rem 1.2rem;
+  text-align: left;
   color: var(--texto-principal);
   text-decoration: none;
-  font-weight: 600;
-  text-transform: uppercase;
+  font-weight: 700;
   font-size: 0.9rem;
+  text-transform: uppercase;
   letter-spacing: 0.5px;
-  transition: color 0.2s;
+  border-bottom: 1px solid var(--borda);
+  transition: color 0.2s, background-color 0.2s;
 }
 
-.nav-links a:hover {
+.menu-anisio a:last-child {
+  border-bottom: 0;
+}
+
+.menu-anisio a.atual,
+.menu-anisio a:hover {
   color: var(--vermelho-claro);
+}
+
+.menu-anisio a:hover {
+  background-color: rgba(255, 51, 85, 0.06);
 }
 
 /* ===== HERO (seção de abertura) ===== */
@@ -362,7 +429,7 @@ body {
 
 /* ===== PERSONALIZAÇÃO: HERO COM FOTO ===== */
 html { scroll-behavior: smooth; }
-.section { scroll-margin-top: 70px; }
+.section { scroll-margin-top: 72px; }
 
 .hero {
   display: grid;
@@ -396,14 +463,13 @@ html { scroll-behavior: smooth; }
 
 /* ===== CELULAR ===== */
 @media (max-width: 760px) {
-  .nav { flex-direction: column; gap: 0.5rem; padding: 0.8rem 1rem; }
-  .nav-links { gap: 1rem; }
-  .nav-links a { font-size: 0.78rem; }
+  .nav { padding: 0.75rem 1rem; }
+  .logo { font-size: 1.1rem; }
   .hero { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; padding-top: 2.5rem; }
   .hero h1 { font-size: 2.2rem; }
   .hero-actions { justify-content: center; }
   .hero-photo { justify-self: center; max-width: 320px; }
-  .section { scroll-margin-top: 100px; }
+  .section { scroll-margin-top: 72px; }
   .contact-links { flex-direction: column; }
 }
 .hero h1 { line-height: 1.15; }

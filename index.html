@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta name="description" content="Portfólio de Anisio Junior, estudante de Engenharia da Computação no IFMG: projetos de software, eletrônica e IA local.">
   <title>Anisio | Portfólio</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     .header {
@@ -291,7 +292,7 @@
 
   <!-- ===== RODAPÉ ===== -->
   <footer class="footer">
-    <p>&copy; 2026 Anisio. Feito com HTML e CSS.</p>
+    <p>&copy; 2027 Anisio. Feito com HTML e CSS.</p>
   </footer>
 
   <!-- ===== SCRIPT DO MENU HAMBÚRGUER ===== -->
@@ -318,6 +319,19 @@
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') setMenu(false);
       });
+    })();
+  </script>
+
+  <!-- ===== ANIMAÇÃO DA SEÇÃO SOBRE ===== -->
+  <script>
+    (() => {
+      const s = document.getElementById('sobre');
+      if (!s || !('IntersectionObserver' in window)) return;
+      s.querySelectorAll('.skill-box').forEach((b, i) => b.style.setProperty('--i', i));
+      s.classList.add('animar');
+      new IntersectionObserver((itens, obs) => {
+        if (itens[0].isIntersecting) { s.classList.add('visivel'); obs.disconnect(); }
+      }, { threshold: 0.2 }).observe(s);
     })();
   </script>
 

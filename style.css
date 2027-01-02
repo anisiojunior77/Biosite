@@ -494,3 +494,22 @@ html { scroll-behavior: smooth; }
 .studies a { color: var(--texto-principal); text-decoration: none; font-size: 0.9rem; border: 1px solid var(--borda); border-radius: 4px; padding: 0.6rem 1rem; }
 .studies a:hover { border-color: var(--vermelho); }
 .skills { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+
+/* ===== ANIMAÇÃO: SOBRE MIM ===== */
+.animar h2, .animar > p, .animar .skill-box { opacity: 0; }
+.animar.visivel h2, .animar.visivel > p, .animar.visivel .skill-box { animation: subir 0.6s ease backwards; opacity: 1; }
+.animar.visivel > p { animation-delay: 0.15s; }
+.animar.visivel .skill-box { animation-delay: calc(0.3s + var(--i) * 0.15s); }
+.animar h2::after { width: 0; transition: width 0.6s ease 0.3s; }
+.animar.visivel h2::after { width: 60px; }
+@keyframes subir { from { opacity: 0; transform: translateY(30px); } }
+
+.skill-box { transition: border-color 0.2s, transform 0.2s; }
+.skill-box:hover { border-color: var(--vermelho-claro); transform: translateY(-4px); }
+.skills .tag { transition: background-color 0.2s, color 0.2s, transform 0.2s; }
+.skills .tag:hover { background-color: var(--vermelho); color: #fff; transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .animar h2, .animar > p, .animar .skill-box { opacity: 1; animation: none !important; }
+  .animar h2::after { width: 60px; transition: none; }
+}
